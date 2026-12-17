@@ -371,8 +371,21 @@ svg text{font-family:Inter;font-variant-numeric:tabular-nums lining-nums}
 .ph .p9-bar{height:auto;min-height:56px;gap:10px;padding:8px 8px 8px 12px;border-radius:8px;flex-wrap:wrap}.ph .p9-man{width:22px;height:22px}.ph .p9-bar b{font-size:15px}.ph .p9-say{display:none}
 .ph .p9-track{height:24px;order:5;flex:0 0 100%}.ph .p9-rel{margin-left:auto}.ph .p9-doc{width:24px;height:24px}.ph .is-out .p9-doc{left:calc(100% - 24px)}
 .ph .p9 .p9-rel{font-size:15px;width:104px;min-height:44px;padding:0;border-radius:8px}
-</style></head>
-<body><div class="frame"><div class="top"><div class="wm">Vantage <b>FP&amp;A</b></div><div class="plate"><span class="m"></span><i>SAMPLE DATA</i></div></div>
+</style><style>
+.vid{background:var(--navy);padding:26px 24px 30px;text-align:center;position:relative;z-index:2}
+.vid h2{display:block;font:600 26px/1.2 Playfair;color:#fff;margin:0}
+.vid p{font:400 16px/1.45 Inter;color:#b9c4d8;margin:8px 0 16px}
+.vid video{display:block;margin:0 auto;background:#0D1F3C;border-radius:10px;box-shadow:0 18px 50px -24px rgba(0,0,0,.6)}
+.vid .vh{width:min(1000px,100%);aspect-ratio:16/9}
+.vid .vv{display:none;width:min(300px,86vw);aspect-ratio:9/16}
+body.ph .vid .vh{display:none}body.ph .vid .vv{display:block}
+body.ph .vid{padding:18px 16px 22px}body.ph .vid h2{font-size:22px}
+</style>
+</head>
+<body><section class="vid" id="vid" aria-label="Voiced walkthrough"><h2>Hear it first</h2><p>A voiced walkthrough of this demo, on sample data. It runs 72 seconds. The click-through is below.</p>
+<video class="vh" controls playsinline preload="none" poster="site_demo_horizontal_poster.jpg"><source src="site_demo_horizontal.mp4" type="video/mp4"></video>
+<video class="vv" controls playsinline preload="none" poster="site_demo_vertical_poster.jpg"><source src="site_demo_vertical.mp4" type="video/mp4"></video></section>
+<div class="frame"><div class="top"><div class="wm">Vantage <b>FP&amp;A</b></div><div class="plate"><span class="m"></span><i>SAMPLE DATA</i></div></div>
 <div class="nav"><button class="go bk" id="prev" aria-label="Previous part"></button><button class="go" id="next"></button></div>
 <main id="parts"></main><div id="bar" class="bar"></div></div>
 <noscript><p style="padding:40px">This demo needs JavaScript turned on.</p></noscript>
@@ -431,7 +444,7 @@ function fit(){
   if(p!==ph){ph=p;document.body.classList.toggle('ph',p);$('.sheetnav')?.remove();for(const i in made){made[i].remove();delete made[i]}chrome();if(cur)show(cur)}
   if(p){f.style.transform=f.style.left=f.style.top=document.body.style.height='';return}
   const w=W/1920,s=Math.max(Math.min(w,H/1080),Math.min(w,MIN_K));
-  f.style.left=(W-1920*s)/2+'px';f.style.top=Math.max(0,(H-1080*s)/2)+'px';f.style.transform=`scale(${s})`;document.body.style.height=Math.max(H,Math.floor(1080*s))+'px';
+  const vh=$('#vid').offsetHeight;f.style.left=(W-1920*s)/2+'px';f.style.top=vh+'px';f.style.transform=`scale(${s})`;document.body.style.height=(vh+Math.max(Math.floor(1080*s),H-vh))+'px';
 }
 function start(){
   data=JSON.parse($('#data').textContent);fit();
