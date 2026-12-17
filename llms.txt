@@ -1,0 +1,29 @@
+# Vantage FP&A
+
+> The orchestrated agentic AI solution for finance. One build runs monthly reporting, forecasting and deal diligence, and every figure traces back to your closed books.
+
+## Pages
+
+- [Home](https://vantagefpa.com/): One orchestrated agentic AI build runs monthly reporting, forecasting and deal diligence, and every figure traces back to your closed books.
+- [Meet Vann](https://vantagefpa.com/system): Board packages, variance, forecasts and deal diligence, built by Vann off the books you have already closed. Click into any check and trace it.
+- [Deal diligence](https://vantagefpa.com/deal-diligence): Before a business sale or acquisition, Vann ties the books to the bank statements and tax returns you supply, each add-back on its own row.
+- [Monthly reporting](https://vantagefpa.com/reporting): Vann turns your closed books into a board package, variance against budget and prior year, and a rest-of-year reforecast.
+- [Verification](https://vantagefpa.com/verification): Follow a Vantage figure built from your books back to the line in your own export. Each package goes through an automated check.
+- [For brokers](https://vantagefpa.com/for-brokers): Vann ties a seller's books to the bank statements and tax returns the seller supplies before your next listing, each add-back on its own row.
+- [About](https://vantagefpa.com/about): Nicolas Griebenow founded Vantage FP&A and built its orchestrated agentic AI system for monthly reporting and deal diligence. Engagements nationwide.
+- [Agentic AI in FP&A](https://vantagefpa.com/agentic-ai-fpa): What to ask an agentic AI FP&A supplier before trusting its numbers, covering where the arithmetic happens, who checks it, and how to trace a figure.
+- [Questions for agentic AI FP&A vendors](https://vantagefpa.com/ai-fpa-vendor-questions): Eight questions to put to any agentic AI FP&A vendor, answered by Vantage, from tracing a figure to a source cell to who checks the output.
+- [News](https://vantagefpa.com/news): Vantage FP&A launches with agentic AI workflow support, deterministic calculations, and source-level traceability across reporting, forecasting, and diligence.
+- [Quality of earnings launch](https://vantagefpa.com/quality-of-earnings-launch): Quality of earnings (QoE) analysis on business acquisitions and, after close, monthly financial reporting built and maintained for the owner.
+- [Press releases](https://vantagefpa.com/releases): Every Vantage FP&A press release, newest first, including the SBA 7(a) quality of earnings rule release of October 1, 2026.
+- [SBA 7(a) quality of earnings rule](https://vantagefpa.com/sba-7a-qoe-rule): What SBA SOP 50 10 8.1, effective October 1, 2026, requires for a QoE on 7(a) acquisitions, with change-of-ownership loan counts by state and lender.
+- [SBA referral underwriting](https://vantagefpa.com/sba-referral-underwriting): The SBA and Department of War agreement creates a referral path, and underwriting still applies.
+- [Articles](https://vantagefpa.com/articles): Explainers on what a quality of earnings report is, what a proof of cash is, the SBA 7(a) QoE rule and agentic AI FP&A, from Vantage FP&A.
+- [What is a quality of earnings report](https://vantagefpa.com/what-is-a-quality-of-earnings-report): A quality of earnings report tests whether reported earnings hold up. What a QoE report covers, how to read one, and when an SBA 7(a) loan requires one.
+- [What is a proof of cash](https://vantagefpa.com/proof-of-cash): A proof of cash ties a company's books to its bank statements across a whole period, receipts and disbursements included. See one worked on a made-up company.
+- [Quality of earnings services](https://vantagefpa.com/quality-of-earnings): A Vantage quality of earnings walks Adjusted EBITDA to Reported EBITDA, with each add-back it identifies shown beside its rule outcome.
+- [Quality of earnings checks before an acquisition](https://vantagefpa.com/qoe-checks-before-an-acquisition): The questions a buyer puts to the seller and the report preparer before signing, from the records list through add-backs, cash and working capital.
+- [Proof of cash for business buyers](https://vantagefpa.com/proof-of-cash-for-business-buyers): How a business buyer picks the periods a proof of cash covers, reads the results a proof of cash commonly returns, and decides what to ask the seller for next.
+- [What an SBA lender reads first in a quality of earnings](https://vantagefpa.com/what-an-sba-lender-reads-first-in-a-quality-of-earnings): SBA's SOP 50 10 8.1 says what a QoE report must do and what the lender does with it. SBA's items in SBA's order, with what a buyer can look for in the first four.
+- [What changed in SBA 7(a) this fall](https://vantagefpa.com/sba-7a-changes-fall-2026): SBA's fall 7(a) changes quoted from its own documents. SOP 50 10 8.1, its notices, the veteran equity release and a worked Business Purchase Price example.
+- [Request a call](https://vantagefpa.com/request-a-call): Request a call about monthly reporting, a sale or an acquisition, and see what Vann builds for it.
