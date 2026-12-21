@@ -33,6 +33,22 @@ nav { position: absolute; top: 0; left: 0; right: 0; height: var(--nav-h); z-ind
 .mobile-menu a { display: block; padding: 12px 0; text-decoration: none; font-size: 17px; color: var(--navy); border-bottom: 1px solid var(--g100); }
 .mobile-menu .mobile-menu-cta { color: var(--gold-deep); font-weight: 600; border: 0; }
 .nav-links a:focus-visible, .mobile-menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.nav-links .nav-dropdown { position: relative; display: flex; align-items: center; }
+.nav-caret { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 30px; margin: 0 0 0 -2px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--g600); }
+.nav-caret::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.nav-caret[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg); }
+.nav-caret:hover, .nav-links a.is-current + .nav-caret { color: var(--navy); }
+.nav-caret:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.nav-submenu { position: absolute; top: 100%; left: -14px; z-index: 30; min-width: 176px; margin: 8px 0 0; padding: 8px; list-style: none; background: var(--navy); border-radius: 8px; box-shadow: var(--shadow); visibility: hidden; opacity: 0; }
+.nav-submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-dropdown:hover .nav-submenu, .nav-dropdown:focus-within .nav-submenu, .nav-dropdown.is-open .nav-submenu { visibility: visible; opacity: 1; }
+.nav-dropdown.is-dismissed .nav-submenu { visibility: hidden; opacity: 0; }
+.nav-links .nav-submenu a { display: block; padding: 10px 14px; border-radius: 6px; font-size: 15px; color: rgba(255,255,255,.86); white-space: nowrap; }
+.nav-links .nav-submenu a:hover, .nav-links .nav-submenu a:focus-visible { background: rgba(255,255,255,.08); color: var(--white); }
+.nav-links .nav-submenu a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.nav-links .nav-submenu a.is-current { color: var(--gold); }
+.mobile-menu .mobile-sub { list-style: none; margin: 0; padding: 0 0 0 20px; }
+.mobile-menu .mobile-sub a { font-size: 15px; color: var(--g600); }
 
 /* HERO */
 .hero { position: relative; padding-top: calc(var(--nav-h) + 44px); overflow: hidden; }
@@ -450,28 +466,19 @@ html.vfpa-yield #vfpa-assist .vfpa-assist-toggle { opacity: 0; pointer-events: n
 html.vfpa-yield #vfpa-assist .vfpa-assist-toggle:focus,
 html.vfpa-yield #vfpa-assist:focus-within .vfpa-assist-toggle { opacity: 1; pointer-events: auto; }
 
-/* DEAL DILIGENCE bridge (owner's order 2026-10-01 20:14 CT, colour revised round 3): a true waterfall on a zero
-   baseline. Reported and Adjusted are full navy bars, the add-backs bar floats on top of the Reported level in
-   house gold, and a hairline runs level from the top of each bar to the start of the next. */
 .cols.three { --cgap: 56px; gap: var(--cgap); }
 .cols.bridge-wf .col.step .bar { background: var(--gold); }
 .cols.bridge-wf .link { position: absolute; left: 100%; width: var(--cgap); height: 0; border-top: 1px solid var(--g600); opacity: 0; pointer-events: none; }
 @media (max-width: 900px) { .cols.three { --cgap: 14px; } }
 
-/* Restored launch release (owner's order 2026-10-01 20:03 CT): sub-heads and the list sit in the article column. */
 .article .prose h3 { font-family: inherit; font-size: 18px; font-weight: 600; margin-top: 28px; }
 .article .prose ul.ticks { margin: 12px 0 20px; }
 .article .prose ul.ticks li { font-size: 17px; }
 
-/* THE WEB (owner's order 2026-10-01 20:22 and 20:23 CT): the spinning orb at the centre of a navy ground, capability
-   nodes around it. web.js paints the orb and the threads; the nodes are a real list above the canvas. */
 .webband { background: var(--navy); color: var(--white); padding: 72px 24px 56px; }
 .webband .rail { max-width: 1180px; margin: 0 auto; }
 .webband h2.title { color: var(--white); }
 .webband .desc { color: #B9C4D8; margin-top: 12px; max-width: 640px; }
-/* 10/2 10:01 CT: smaller, no frame (it sits on the band's own navy ground), and BEST FIT, reversing the 00:27 true
-   circle: the horizontal radius tracks the box width (110px clear of each edge for the widest pill) up to 400px,
-   the vertical radius is fixed shorter, so the ring is an ellipse wider than tall. */
 .web { --rx: min(calc(50% - 110px), 400px); --ry: 158px; position: relative; height: calc(2 * var(--ry) + 84px); margin: 20px 0 0; background: transparent; border: 0; }
 .web-cv { position: absolute; inset: 0; display: block; }
 .web-core { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
@@ -480,7 +487,6 @@ html.vfpa-yield #vfpa-assist:focus-within .vfpa-assist-toggle { opacity: 1; poin
 .web-node { position: absolute; left: calc(50% + var(--dx, 0) * var(--rx)); top: calc(50% + var(--dy, 0) * var(--ry)); transform: translate(-50%, -50%); padding: 9px 16px; border-radius: 999px; background: #0D1F3C; border: 1px solid rgba(201,168,76,.6); color: #F4F5F8; font-size: 14px; line-height: 1.25; white-space: nowrap; animation: web-pulse 4.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.6s); }
 .web-node.kind-deal { border-color: rgba(92,201,190,.65); }
 .web-node.kind-check { border-color: rgba(185,196,216,.6); }
-/* The hub node (Security, owner's order 2026-10-02 21:28 CT): a peer on the circle, slightly emphasized (owner's order 2026-10-02 00:20 CT; satellites retired from the home web). */
 .web-node.is-hub { padding: 11px 20px; font-size: 15.5px; font-weight: 500; border-width: 1.5px; border-color: rgba(201,168,76,.9); box-shadow: 0 0 22px 2px rgba(201,168,76,.18); }
 .web-node.is-sat { padding: 6px 12px; font-size: 12.5px; border-color: rgba(201,168,76,.45); }
 @keyframes web-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); } 50% { box-shadow: 0 0 14px 1px rgba(201,168,76,.22); } }
@@ -498,7 +504,6 @@ html.vfpa-yield #vfpa-assist:focus-within .vfpa-assist-toggle { opacity: 1; poin
   .web[data-ring] { padding-bottom: 44px; }
 }
 
-/* HOME hero subline (owner's order 2026-10-01 20:19 CT) and the menu under the web. */
 .hero-sub.tagline { font-size: clamp(18px, 2vw, 22px); font-weight: 500; letter-spacing: .01em; color: var(--navy); }
 .menu { padding: 88px 24px; }
 .menu .rail { max-width: 1180px; margin: 0 auto; }
@@ -591,9 +596,6 @@ section.band.mkband { padding-top: 56px; background: var(--white); border-top: 1
   .rg-val { font-size: 12px; }
 }
 
-/* For brokers turnaround block, ported from _build_v8/src/site.css lines 245 to 258 and the mobile rule at 407.
-   Token map (v8 to v7): slate-deep to navy, slate to navy-mid, rule to g100, card to white, ink-2 to g600,
-   gold-light to gold. ink keeps the v7 value of the same name. #E3E8F1 is a literal in v8 and stays a literal. */
 .vs { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .vs-col { background: var(--white); border: 1px solid var(--g100); border-radius: 16px; padding: 28px; }
 .vs-col.us { background: var(--navy); color: var(--white); border-color: var(--navy-mid); border-top: 3px solid var(--gold); }
@@ -609,15 +611,6 @@ section.band.mkband { padding-top: 56px; background: var(--white); border-top: 1
 .sources-block a { color: var(--g600); }
 .src-head { margin: 10px 0 0; }
 @media (max-width: 960px) { .vs { grid-template-columns: 1fr; } }
-/* The System page, flagship rebuild (prototype, batch site_v7_r3_list2_20261001).
-   Four self-contained components on the site.css palette and fonts:
-   .sys-hero + .sysorb   full-bleed hero, the orb with every capability threaded to it
-   .sysflow              inputs flowing into the orb, outputs flowing out
-   .systrace-wrap        the trace heading, alone (owner's order 2026-10-02)
-   .sys-split + .sysviz  copy beside an SVG visual, stacked on a phone
-   plus the .sys-h2 / .sys-kicker / .sys-lede headline voice.
-   Layout never waits on sys.js: every label is real DOM placed by CSS. sys.js only paints canvases and
-   moves packets. Breakpoint 860px matches the MQ constant in sys.js. */
 
 :root { --sys-ink: #0A1830; --sys-ice: #B9C4D8; --sys-teal: #5CC9BE; --sys-gold-l: #E8C97A; }
 
@@ -690,12 +683,10 @@ body.sys-page nav .nav-toggle-bar { background: var(--white); }
 .sysflow-core-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--white);
   text-shadow: 0 0 16px rgba(10,24,48,.95), 0 0 4px rgba(10,24,48,.95); }
 
-/* ---------- the trace heading, alone (owner's order 2026-10-02: no subtext, no band) ---------- */
 .systrace-wrap { background: var(--white); border-top: 1px solid var(--g100); border-bottom: 1px solid var(--g100); }
 section.sys-band.systrace-wrap { padding: 72px 24px; }
 .systrace-wrap .sys-h2 { max-width: 22ch; }
 
-/* ---------- copy beside a visual (owner's order 2026-10-02) ---------- */
 .sys-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; max-width: 1180px; margin: 0 auto; }
 .sys-split-copy .prose p { max-width: 60ch; }
 .sysviz { margin: 0; }
@@ -919,9 +910,6 @@ section.sys-band.systrace-wrap { padding: 72px 24px; }
   .article.qoe-page table.tbl.proof thead th { font-size: 11.5px; padding-left: 6px; }
 }
 
-/* ---------------------------------------------------------------- article visual kit (2026-11-13)
-   Helpers in build_site_v7.py (kit_*). House tokens only: navy structure, one gold accent, lining figures, white cards
-   on alternating paper bands. Every exhibit that prints a figure carries the SAMPLE DATA label. */
 
 /* breadcrumb row with the visible back link */
 .article .crumbs, .kit-hero-crumbs .crumbs { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; font-size: 13px; color: var(--g600); margin: 0 0 14px; }
@@ -1056,8 +1044,6 @@ section.sys-band.systrace-wrap { padding: 72px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .kit-hub { transition: none; } .kit-hub:hover { transform: none; } }
 
-/* ---------------------------------------------------------------- phase 2 (2026-11-13): service page, hub, two articles
-   Bands, prose columns, the sheet table, and each exhibit's own layout. Tokens only; one gold accent per exhibit. */
 
 /* article and service bands: the band carries .article so the existing table and FAQ rules apply, its padding is the band's */
 .band.kit-band.article { padding: 80px 24px; }
@@ -1554,7 +1540,6 @@ table.kit-status { width: 100%; border-collapse: collapse; font-size: 14px; tabl
   .hm-n { font-size: 11.5px; white-space: nowrap; }
 }
 
-/* round 2 (2026-11-13): worked-example tables, the SBA article, hub mini exhibits with figures, phone scroll cues, R3-5 and R3-6 */
 .kit-notaff { margin: 6px 0 0; font-size: 14px; color: var(--g600); }
 .kit-intro { max-width: 1000px; margin: 20px auto 0; font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--white); border-radius: 8px; padding: 10px 14px; border: 1px solid var(--g100); }
 .kit-arthero .kit-stage-in > .kit-wt { margin-top: 12px; }
@@ -1645,7 +1630,6 @@ table.kit-status { width: 100%; border-collapse: collapse; font-size: 14px; tabl
   .kit-reg .kt-row.kt-heads > .kt-c { padding: 8px 8px; font-size: 12px; }
 }
 
-/* phone floor (2026-12-17): no text under 12px on a 390 wide screen; the hub mini exhibits and kickers were 9.5 to 11.5 */
 @media (max-width: 720px) {
   .hm-head, .hm-th, .hm-fc, .hm-pill, .hm-mv, .hm-fl, .hm-fv, .hm-fr, .hm-mr, .hm-br { font-size: 12px; }
   .hm-plate { font-size: 12px; letter-spacing: .06em; }

@@ -45,6 +45,58 @@
   window.addEventListener('resize', closeIfDesktop);
 })();
 
+(function () {
+  var items = document.querySelectorAll('.nav-links .nav-dropdown');
+  Array.prototype.forEach.call(items, function (li) {
+    var caret = li.querySelector('.nav-caret');
+    var panel = li.querySelector('.nav-submenu');
+    if (!caret || !panel) { return; }
+    var links = panel.querySelectorAll('a');
+    var seen = null;
+    function visible() { return window.getComputedStyle(panel).visibility === 'visible'; }
+    function sync() { caret.setAttribute('aria-expanded', visible() ? 'true' : 'false'); }
+    function later() { window.setTimeout(sync, 0); }
+    function openIt() { li.classList.remove('is-dismissed'); li.classList.add('is-open'); sync(); }
+    function closeIt() { li.classList.remove('is-open'); li.classList.add('is-dismissed'); sync(); }
+    caret.addEventListener('pointerdown', function () { seen = visible(); });
+    caret.addEventListener('click', function () {
+      var was = seen === null ? visible() : seen;
+      seen = null;
+      if (was) { closeIt(); } else { openIt(); }
+    });
+    li.addEventListener('mouseenter', function () { li.classList.remove('is-dismissed'); later(); });
+    li.addEventListener('mouseleave', later);
+    li.addEventListener('focusin', function (e) {
+      if (!e.relatedTarget || !li.contains(e.relatedTarget)) { li.classList.remove('is-dismissed'); }
+      later();
+    });
+    li.addEventListener('focusout', later);
+    li.addEventListener('keydown', function (e) {
+      var i = Array.prototype.indexOf.call(links, document.activeElement);
+      if (e.key === 'ArrowDown' && document.activeElement === caret) {
+        e.preventDefault(); openIt(); links[0].focus();
+      } else if (e.key === 'ArrowDown' && i > -1 && i < links.length - 1) {
+        e.preventDefault(); links[i + 1].focus();
+      } else if (e.key === 'ArrowUp' && i > 0) {
+        e.preventDefault(); links[i - 1].focus();
+      } else if (e.key === 'ArrowUp' && i === 0) {
+        e.preventDefault(); caret.focus();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !visible()) { return; }
+      var inside = li.contains(document.activeElement);
+      closeIt();
+      if (inside) { caret.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (li.contains(e.target)) { return; }
+      li.classList.remove('is-open');
+      later();
+    });
+  });
+})();
+
 /* Site assistant launcher placement (site_v7_full_20261001, fix B). Until the reader scrolls past
    the hero, the launcher is an icon-only circle (html.vfpa-icon), and while that circle would sit
    over a heading, a chart or any element whose own text carries a digit, it steps out of view

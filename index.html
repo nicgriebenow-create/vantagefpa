@@ -81,25 +81,9 @@
  ]
 }
 </script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "VideoObject",
- "name": "Vantage FP&A: The Orchestrated Agentic AI Solution for Finance",
- "description": "Click a figure in the workbook and trace it to its source cells. Vantage FP&A is the orchestrated agentic AI solution for finance.",
- "thumbnailUrl": "https://vantagefpa.com/site_demo_claim_cut_poster.webp",
- "uploadDate": "2026-11-06",
- "duration": "PT16S",
- "contentUrl": "https://vantagefpa.com/site_demo_claim_cut.mp4",
- "sameAs": "https://www.youtube.com/watch?v=2k_HlIk5i20",
- "publisher": {
-  "@id": "https://vantagefpa.com/#organization"
- }
-}
-</script>
 <link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=d906aa7e46">
+<link rel="stylesheet" href="site.css?v=3c51092bcf">
 <script src="intro.js?v=cb2cb6fd01"></script>
 <style id="vfpa-assist-styles">
 
@@ -593,11 +577,15 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
-    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/articles">Articles</a></li>
-    <li><a href="/releases">Releases</a></li>
+    <li class="nav-dropdown">
+      <a href="/about">About</a>
+      <button class="nav-caret" type="button" aria-label="About submenu" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-menu"></button>
+      <ul class="nav-submenu" id="nav-about-menu">
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/releases">Releases</a></li>
+      </ul>
+    </li>
     <li><a href="/request-a-call" class="nav-cta">Request a Call</a></li>
     </ul>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -611,11 +599,13 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
-    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/articles">Articles</a></li>
-    <li><a href="/releases">Releases</a></li>
+    <li><a href="/about">About</a>
+      <ul class="mobile-sub">
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/releases">Releases</a></li>
+      </ul>
+    </li>
     <li><a href="/request-a-call" class="mobile-menu-cta">Request a Call</a></li>
   </ul>
 </div>
@@ -651,42 +641,6 @@
   <figcaption class="sr">A gold and navy orb sits at the center with threads running out to monthly reporting, the board package, variance analysis, forecast and reforecast, deal diligence, cash tied to bank and books tied to tax returns when the statements and returns are supplied, red flags, and security.</figcaption>
 </figure>
   </div>
-</section>
-
-<style id="vfpa-film-facade">
-.film{padding:48px 24px 8px;background:var(--paper)}
-.film-row{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:56px}
-.film-text{flex:1 1 0;max-width:380px}
-.film-text h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2vw,28px);line-height:1.2;color:var(--navy)}
-.film-text p{margin:12px 0 14px;font-size:16px;line-height:1.6;color:var(--g600)}
-.film-text a{font-size:15px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--g300)}
-.film-text a+a{margin-left:20px}
-.film-fig{margin:0;flex:0 1 480px;width:480px;max-width:100%}
-.film-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--navy);box-shadow:0 10px 30px rgba(13,31,60,.18)}
-.film-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--navy);object-fit:cover}
-.film-box img{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.film-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer}
-.film-play span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .18s ease,background .18s ease}
-.film-play span:after{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--navy)}
-.film-play:hover span,.film-play:focus-visible span{background:var(--gold-deep);transform:scale(1.08)}
-.film-play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.film-cap{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--g600)}
-@media (max-width:860px){.film-row{flex-direction:column;align-items:stretch;gap:24px}.film-text{max-width:none}.film-fig{width:100%;flex:none}}
-@media (max-width:720px){.film{padding:32px 16px 0}}
-</style>
-<section class="film" id="film">
-<div class="film-row">
-<div class="film-text">
-<h3>Built so you can check it</h3>
-<p>Figures are calculated from your source data. Open the workbook, click a figure, and see the source cells it came from.</p>
-<a href="/verification">Read how verification works</a>
-<a href="/demo">Try the demo</a>
-</div>
-<figure class="film-fig">
-<div class="film-box" id="film-box"><video id="film-video" controls preload="none" playsinline poster="site_demo_claim_cut_poster.webp" aria-label="Vantage FP&amp;A demo: click a figure in the workbook and trace it to its source cells"><source src="site_demo_claim_cut.mp4" type="video/mp4"></video><button type="button" class="film-play" aria-label="Play the Vantage FP&amp;A film"><span></span></button></div>
-</figure>
-</div>
-<script>(function(){var v=document.getElementById("film-video"),p=document.querySelector("#film-box .film-play");if(!v||!p)return;function hide(){p.style.display="none"}p.addEventListener("click",function(){hide();v.play()});v.addEventListener("play",hide);})();</script>
 </section>
 
 <section class="menu" id="menu">
@@ -746,6 +700,11 @@
   </div>
 </section>
 
+<style id="vfpa-verify-still">
+.verify .vstill{display:block;margin-top:20px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(13,31,60,.18);line-height:0}
+.verify .vstill img{display:block;width:100%;height:auto}
+.verify .point .readmore{margin-top:16px}
+</style>
 <section class="band verify" id="verification">
   <div class="rail">
     <h2 class="title">Built so you can check it</h2>
@@ -754,6 +713,8 @@
       <div class="point">
         <h3>Figures you can follow</h3>
         <p>Figures are calculated from your source data. Open the workbook, click a figure, and see the source cells it came from.</p>
+        <a class="vstill" href="/demo"><img src="demo_click_still.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Vantage FP&amp;A demo, sample data. A workbook figure highlighted with the source data tab beside it. Open the demo."></a>
+        <a class="readmore" href="/demo">Try the demo</a>
       </div>
       <div class="point">
         <h3>A reviewer that did not build the work, and cannot edit it</h3>
@@ -803,7 +764,7 @@
   </div>
 </footer>
 
-<script src="nav.js?v=dde7f48183"></script>
+<script src="nav.js?v=d11433cd5e"></script>
 <script src="motion.js?v=3ef367bcfb"></script>
 <script src="web.js?v=4296f3d459"></script>
 

@@ -33,6 +33,22 @@ nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px so
 .mobile-menu ul{list-style:none;padding:8px 16px 16px}
 .mobile-menu a{display:block;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}
 @media (max-width:900px){.nav-links{display:none}.nav-toggle{display:block}}
+.nav-links .nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-caret{display:inline-flex;align-items:center;justify-content:center;width:24px;height:30px;margin:0 0 0 -2px;padding:0;background:none;border:0;cursor:pointer;color:rgba(255,255,255,.82)}
+.nav-caret::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.nav-caret[aria-expanded="true"]::before{transform:translateY(2px) rotate(225deg)}
+.nav-caret:hover,.nav-links a.is-current + .nav-caret{color:#fff}
+.nav-caret:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.nav-submenu{position:absolute;top:100%;left:-14px;z-index:30;min-width:176px;margin:12px 0 0;padding:8px;list-style:none;background:var(--navy);border:1px solid rgba(255,255,255,.14);border-radius:3px;box-shadow:0 12px 28px rgba(0,0,0,.28);visibility:hidden;opacity:0}
+.nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu,.nav-dropdown.is-open .nav-submenu{visibility:visible;opacity:1}
+.nav-dropdown.is-dismissed .nav-submenu{visibility:hidden;opacity:0}
+.nav-links .nav-submenu a{display:block;padding:10px 14px;border-radius:3px;white-space:nowrap}
+.nav-links .nav-submenu a:hover,.nav-links .nav-submenu a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
+.nav-links .nav-submenu a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.nav-links .nav-submenu a.is-current{color:var(--gold)}
+.mobile-menu .mobile-sub{list-style:none;margin:0;padding:0 0 0 20px}
+.mobile-menu .mobile-sub a{font-size:15px;color:rgba(255,255,255,.8)}
 
 /* BUTTONS */
 .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:14px;padding:13px 20px;border-radius:3px;line-height:1.2}

@@ -68,7 +68,7 @@
 </script>
 <link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=d906aa7e46">
+<link rel="stylesheet" href="site.css?v=3c51092bcf">
 <style id="vfpa-assist-styles">
 
 .vfpa-assist {
@@ -561,11 +561,15 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
-    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/articles">Articles</a></li>
-    <li><a href="/releases">Releases</a></li>
+    <li class="nav-dropdown">
+      <a href="/about">About</a>
+      <button class="nav-caret" type="button" aria-label="About submenu" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-menu"></button>
+      <ul class="nav-submenu" id="nav-about-menu">
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/releases">Releases</a></li>
+      </ul>
+    </li>
     <li><a href="/request-a-call" class="nav-cta">Request a Call</a></li>
     </ul>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -579,11 +583,13 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
-    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/articles">Articles</a></li>
-    <li><a href="/releases">Releases</a></li>
+    <li><a href="/about">About</a>
+      <ul class="mobile-sub">
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/releases">Releases</a></li>
+      </ul>
+    </li>
     <li><a href="/request-a-call" class="mobile-menu-cta">Request a Call</a></li>
   </ul>
 </div>
@@ -663,7 +669,7 @@
   </div>
 </footer>
 
-<script src="nav.js?v=dde7f48183"></script>
+<script src="nav.js?v=d11433cd5e"></script>
 <script src="motion.js?v=3ef367bcfb"></script>
 <script src="call-request.js?v=4fcb56cf3d"></script>
 

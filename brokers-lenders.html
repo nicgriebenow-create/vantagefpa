@@ -23,10 +23,15 @@
       <li><a href="/deal-diligence">Deal Diligence</a></li>
       <li><a href="/reporting">Reporting</a></li>
       <li><a href="/verification">Verification</a></li>
-      <li><a href="/demo">Demo</a></li>
       <li><a href="brokers-lenders.html" class="is-current" aria-current="page">For Brokers</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/releases">Releases</a></li>
+      <li class="nav-dropdown">
+        <a href="/about">About</a>
+        <button class="nav-caret" type="button" aria-label="About submenu" aria-haspopup="true" aria-expanded="false" aria-controls="nav-about-menu"></button>
+        <ul class="nav-submenu" id="nav-about-menu">
+          <li><a href="/articles">Articles</a></li>
+          <li><a href="/releases">Releases</a></li>
+        </ul>
+      </li>
       <li><a href="https://calendar.app.google/tAysdXyan6rFuXEZ6" target="_blank" rel="noopener noreferrer" class="nav-cta">Schedule a Call</a></li>
     </ul>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
@@ -38,10 +43,13 @@
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/verification">Verification</a></li>
-    <li><a href="/demo">Demo</a></li>
     <li><a href="brokers-lenders.html">For Brokers</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/releases">Releases</a></li>
+    <li><a href="/about">About</a>
+      <ul class="mobile-sub">
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/releases">Releases</a></li>
+      </ul>
+    </li>
     <li><a href="https://calendar.app.google/tAysdXyan6rFuXEZ6" target="_blank" rel="noopener noreferrer">Schedule a Call</a></li>
   </ul>
 </div>
@@ -300,6 +308,57 @@
 
 <script>
 (function(){var b=document.querySelector('.nav-toggle'),m=document.getElementById('mobile-menu');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+(function () {
+  var items = document.querySelectorAll('.nav-links .nav-dropdown');
+  Array.prototype.forEach.call(items, function (li) {
+    var caret = li.querySelector('.nav-caret');
+    var panel = li.querySelector('.nav-submenu');
+    if (!caret || !panel) { return; }
+    var links = panel.querySelectorAll('a');
+    var seen = null;
+    function visible() { return window.getComputedStyle(panel).visibility === 'visible'; }
+    function sync() { caret.setAttribute('aria-expanded', visible() ? 'true' : 'false'); }
+    function later() { window.setTimeout(sync, 0); }
+    function openIt() { li.classList.remove('is-dismissed'); li.classList.add('is-open'); sync(); }
+    function closeIt() { li.classList.remove('is-open'); li.classList.add('is-dismissed'); sync(); }
+    caret.addEventListener('pointerdown', function () { seen = visible(); });
+    caret.addEventListener('click', function () {
+      var was = seen === null ? visible() : seen;
+      seen = null;
+      if (was) { closeIt(); } else { openIt(); }
+    });
+    li.addEventListener('mouseenter', function () { li.classList.remove('is-dismissed'); later(); });
+    li.addEventListener('mouseleave', later);
+    li.addEventListener('focusin', function (e) {
+      if (!e.relatedTarget || !li.contains(e.relatedTarget)) { li.classList.remove('is-dismissed'); }
+      later();
+    });
+    li.addEventListener('focusout', later);
+    li.addEventListener('keydown', function (e) {
+      var i = Array.prototype.indexOf.call(links, document.activeElement);
+      if (e.key === 'ArrowDown' && document.activeElement === caret) {
+        e.preventDefault(); openIt(); links[0].focus();
+      } else if (e.key === 'ArrowDown' && i > -1 && i < links.length - 1) {
+        e.preventDefault(); links[i + 1].focus();
+      } else if (e.key === 'ArrowUp' && i > 0) {
+        e.preventDefault(); links[i - 1].focus();
+      } else if (e.key === 'ArrowUp' && i === 0) {
+        e.preventDefault(); caret.focus();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !visible()) { return; }
+      var inside = li.contains(document.activeElement);
+      closeIt();
+      if (inside) { caret.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (li.contains(e.target)) { return; }
+      li.classList.remove('is-open');
+      later();
+    });
+  });
+})();
 </script>
 </body>
 </html>
