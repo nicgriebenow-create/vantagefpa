@@ -21,6 +21,7 @@ nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px so
 .nav-inner{max-width:var(--rail);margin:0 auto;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .nav-logo img{height:40px;width:auto}
 .nav-links{list-style:none;display:flex;gap:28px;align-items:center}
+@media (max-width:1100px){.nav-links{gap:14px}}
 .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover,.nav-links a.is-current{color:#fff}
 .nav-cta{border:1px solid var(--gold);color:var(--gold-light) !important;padding:9px 16px;border-radius:3px}

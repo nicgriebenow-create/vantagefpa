@@ -87,10 +87,10 @@
  "@type": "VideoObject",
  "name": "Vantage FP&A: The Orchestrated Agentic AI Solution for Finance",
  "description": "Figures in the memo in a diligence package carry tab and cell references into the workbook. Vantage FP&A is the orchestrated agentic AI solution for finance.",
- "thumbnailUrl": "https://vantagefpa.com/video_poster_1280x720.png",
+ "thumbnailUrl": "https://vantagefpa.com/site_demo_claim_cut_poster.webp",
  "uploadDate": "2026-11-06",
- "duration": "PT2M6S",
- "contentUrl": "https://vantagefpa.com/vantage_film_2026-11.mp4",
+ "duration": "PT16S",
+ "contentUrl": "https://vantagefpa.com/site_demo_claim_cut.mp4",
  "sameAs": "https://www.youtube.com/watch?v=2k_HlIk5i20",
  "publisher": {
   "@id": "https://vantagefpa.com/#organization"
@@ -99,7 +99,7 @@
 </script>
 <link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=f3c71b4b91">
+<link rel="stylesheet" href="site.css?v=d906aa7e46">
 <script src="intro.js?v=cb2cb6fd01"></script>
 <style id="vfpa-assist-styles">
 
@@ -593,6 +593,7 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
+    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/articles">Articles</a></li>
@@ -610,6 +611,7 @@
     <li><a href="/reporting">Reporting</a></li>
     <li><a href="/deal-diligence">Deal Diligence</a></li>
     <li><a href="/verification">Verification</a></li>
+    <li><a href="/demo">Demo</a></li>
     <li><a href="/for-brokers">For Brokers</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/articles">Articles</a></li>
@@ -623,8 +625,7 @@
     <h1><span class="line">The orchestrated agentic AI</span> <span class="line">solution for&nbsp;finance.</span></h1>
     <p class="hero-sub tagline">Accurate. Secure. Fast. Economical. For any finance need.</p>
     <div class="hero-actions">
-      <a href="/request-a-call" class="btn">Request a Call</a>
-      <a href="/verification" class="link-quiet">How verification works</a>
+      <a href="/demo" class="btn">Try the demo</a>
     </div>
   </div>
 </section>
@@ -659,6 +660,7 @@
 .film-text h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2vw,28px);line-height:1.2;color:var(--navy)}
 .film-text p{margin:12px 0 14px;font-size:16px;line-height:1.6;color:var(--g600)}
 .film-text a{font-size:15px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--g300)}
+.film-text a+a{margin-left:20px}
 .film-fig{margin:0;flex:0 1 480px;width:480px;max-width:100%}
 .film-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--navy);box-shadow:0 10px 30px rgba(13,31,60,.18)}
 .film-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--navy);object-fit:cover}
@@ -678,9 +680,10 @@
 <h3>Built so you can check it</h3>
 <p>Figures are calculated from your exports. Open the workbook, click a number, and see the cells it came from.</p>
 <a href="/verification">Read how verification works</a>
+<a href="/demo">Try the demo</a>
 </div>
 <figure class="film-fig">
-<div class="film-box" id="film-box"><video id="film-video" controls preload="none" playsinline poster="video_poster_1280x720.webp" aria-label="Vantage FP&amp;A film"><source src="vantage_film_2026-11.mp4" type="video/mp4"></video><button type="button" class="film-play" aria-label="Play the Vantage FP&amp;A film"><span></span></button></div>
+<div class="film-box" id="film-box"><video id="film-video" controls preload="none" playsinline poster="site_demo_claim_cut_poster.webp" aria-label="Vantage FP&amp;A demo: click a number in the workbook and land on its cells"><source src="site_demo_claim_cut.mp4" type="video/mp4"></video><button type="button" class="film-play" aria-label="Play the Vantage FP&amp;A film"><span></span></button></div>
 </figure>
 </div>
 <script>(function(){var v=document.getElementById("film-video"),p=document.querySelector("#film-box .film-play");if(!v||!p)return;function hide(){p.style.display="none"}p.addEventListener("click",function(){hide();v.play()});v.addEventListener("play",hide);})();</script>
