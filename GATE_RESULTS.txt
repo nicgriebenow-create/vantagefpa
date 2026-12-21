@@ -1,0 +1,19 @@
+Upload 2, round 4. Candidate = current-live SITE (declared set) with index.html (P8 applied, JSON-LD duration PT16S already in live and unchanged) and the six round-4 media overlaid.
+
+deploy_verify, declared-set invocation, candidate:
+DEPLOY VERIFY RESULT: BLOCKED
+  copy gate exit:        1
+  payload verify exit:   0
+  stray pages exit:      0
+  inbound links exit:    0
+  outbound emit exit:    0
+  payload accounting/diff exit: 0
+  missing pages:         none
+  copy gate violations: 358 (dead references 0, orphan pages 0, payload accounting passed, 107 files)
+
+deploy_verify, same invocation, current-live base: identical lines, 358 violations.
+Base vs candidate, finding by finding (file, rule, matched text): equal, 0 new, 0 gone.
+Copy gate on index.html alone: 4 violations (PLAIN_AI x4) on base and on candidate, same rules.
+P8_test: RESULT: PASS failures=0
+ffprobe/ffmpeg decode to null: site_demo_claim_cut.mp4 15.73 s, site_demo_horizontal_v2.mp4 38.93 s, site_demo_vertical_v2.mp4 38.93 s, all clean.
+Playwright (isolated Chromium) 1440 and 390: film slot shows new wording and the round-4 poster, no console errors, no 4xx.
